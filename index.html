@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEJAS's Stopwatch</title>
+    <style>
+        /* ===== Background ===== */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at top, #00ff88 0%, transparent 40%),
+                radial-gradient(circle at bottom, #00ccff 0%, transparent 40%),
+                linear-gradient(135deg, #000, #001a00, #000);
+            font-family: "Segoe UI", sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating glow animation */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #00ff88;
+            filter: blur(200px);
+            animation: float 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(-100px, -100px);
+            }
+
+            to {
+                transform: translate(100px, 100px);
+            }
+        }
+
+        /* ===== Glass Card ===== */
+        .card {
+            position: relative;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(18px);
+            padding: 45px 65px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow:
+                0 0 25px #00ff88,
+                inset 0 0 25px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== Title ===== */
+        h1 {
+            color: #00ffcc;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px #00ffcc;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #00ffcc;
+            }
+
+            to {
+                text-shadow: 0 0 25px #00ffcc, 0 0 40px #00ffcc;
+            }
+        }
+
+        /* ===== Time Display ===== */
+        #display {
+            font-size: 75px;
+            color: white;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            text-shadow:
+                0 0 10px #00ff88,
+                0 0 25px #00ff88,
+                0 0 50px #00ff88;
+        }
+
+        /* ===== Buttons ===== */
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: .35s;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Hover Magic */
+        button:hover {
+            transform: translateY(-3px) scale(1.08);
+            box-shadow: 0 0 20px white;
+        }
+
+        /* Click effect */
+        button:active {
+            transform: scale(.95);
+        }
+
+        /* Individual colors with glow */
+        .start {
+            background: #00c853;
+            box-shadow: 0 0 15px #00c853;
+        }
+
+        .stop {
+            background: #2962ff;
+            box-shadow: 0 0 15px #2962ff;
+        }
+
+        .reset {
+            background: #d50000;
+            box-shadow: 0 0 15px #ff1744;
+        }
+
+        .lap {
+            background: #aa00ff;
+            box-shadow: 0 0 15px #e040fb;
+        }
+
+        /* ===== Lap List ===== */
+        #laps {
+            margin-top: 20px;
+            max-height: 130px;
+            overflow: auto;
+            padding-right: 5px;
+            color: #00ffd5;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        /* Custom Scrollbar */
+        #laps::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #laps::-webkit-scrollbar-thumb {
+            background: #00ffcc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>⏱️ TEJAS's Stopwatch</h1>
+        <div id="display">00:00:00</div>
+
+        <button class="start" onclick="start()">Start</button>
+        <button class="stop" onclick="stop()">Stop</button>
+        <button class="reset" onclick="reset()">Reset</button>
+        <button class="lap" onclick="lap()">Lap</button>
+
+        <div id="laps"></div>
+    </div>
+
+    <script>
+        let t = 0, timer;
+
+        /* Format Time */
+        function show() {
+            let h = Math.floor(t / 3600);
+            let m = Math.floor((t % 3600) / 60);
+            let s = t % 60;
+
+            display.innerText =
+                String(h).padStart(2, "0") + ":" +
+                String(m).padStart(2, "0") + ":" +
+                String(s).padStart(2, "0");
+        }
+
+        /* Start */
+        function start() {
+            if (!timer) {
+                timer = setInterval(() => {
+                    t++;
+                    show();
+                }, 1000);
+            }
+        }
+
+        /* Stop */
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        /* Reset */
+        function reset() {
+            stop();
+            t = 0;
+            show();
+            laps.innerHTML = "";
+        }
+
+        /* Lap Feature */
+        function lap() {
+            if (t == 0) return;
+            let d = document.createElement("div");
+            d.innerText = "Lap → " + display.innerText;
+            laps.appendChild(d);
+        }
+    </script>
+
+
+</body>
+
+</html>
